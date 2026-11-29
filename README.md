@@ -118,11 +118,9 @@ Build this project:
 ```
 git clone https://github.com/visualopsholdings/dict.git
 cd dict
-mkdir build
-cd build
-cmake ..
-make
-make test
+cmake -S . -B build
+cmake --build build
+ctest -- test-dir build
 ```
 
 ## Interactive debugging on a Mac
@@ -148,6 +146,15 @@ You will need:
 
 ```
 brew install fswatch
+```
+
+## Windows
+
+You need VCPKG.
+
+```
+git clone https://github.com/microsoft/vcpkg C:\vcpkg
+C:\vcpkg\bootstrap-vcpkg.bat
 ```
 
 ## License
@@ -203,10 +210,3 @@ Dict is licensed under [version 3 of the GNU General Public License] contained i
 ### 27-Nov-2026
 
 - remove YAML due to cross platform library issues.
-
-
-
-
-mkdir C:\vcpkg-shared-installed
-
-
