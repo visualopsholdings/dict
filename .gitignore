@@ -41,3 +41,8 @@
 *.dwo
 
 build
+
+# VS stuff
+.vs/
+*.user
+*.suo
