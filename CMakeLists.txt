@@ -11,20 +11,23 @@
 
 cmake_minimum_required(VERSION 3.5)
 
-if(NOT DEFINED CMAKE_TOOLCHAIN_FILE AND DEFINED ENV{VCPKG_ROOT})
+if (NOT DEFINED CMAKE_TOOLCHAIN_FILE AND DEFINED ENV{VCPKG_ROOT})
   set(CMAKE_TOOLCHAIN_FILE "$ENV{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
       CACHE STRING "vcpkg toolchain file")
-endif()
-if(NOT DEFINED VCPKG_INSTALLED_DIR AND DEFINED ENV{VCPKG_ROOT})
+endif ()
+if (NOT DEFINED VCPKG_INSTALLED_DIR AND DEFINED ENV{VCPKG_ROOT})
   set(VCPKG_INSTALLED_DIR "/vcpkg-shared-installed"
       CACHE STRING "vcpkg install dir")
-endif()
+endif ()
 
 cmake_policy(SET CMP0167 NEW) # Boost
 
 project (dict)
   find_package(Boost 1.90.0 COMPONENTS unit_test_framework log REQUIRED)
 #  find_package(yaml-cpp CONFIG REQUIRED)
+if (WIN32)
+  find_package(reflectcpp CONFIG REQUIRED)
+endif ()
   add_definitions(-DBOOST_ALL_DYN_LINK) 
   enable_testing()
 
@@ -42,6 +45,12 @@ include_directories(include)
 # else ()
 #   set(YAML_LIB yaml-cpp)
 # endif ()
+
+if (WIN32)
+  set(REFLECT_LIB reflectcpp::reflectcpp)
+else ()
+  set(REFLECT_LIB reflectcpp)
+endif ()
 
 # fetch from other repos.
 
@@ -62,7 +71,8 @@ add_library(DictLib STATIC
     src/dictresult.cpp
     src/expect.cpp
   )
-  target_link_libraries(DictLib PRIVATE reflectcpp ${YAML_LIB} ${Boost_LOG_LIBRARY} )
+
+  target_link_libraries(DictLib PRIVATE ${REFLECT_LIB} ${YAML_LIB} ${Boost_LOG_LIBRARY} )
 
 add_executable(DictTest test/dicttest.cpp)
   target_link_libraries(DictTest DictLib DatesLib ${Boost_UNIT_TEST_FRAMEWORK_LIBRARY})
