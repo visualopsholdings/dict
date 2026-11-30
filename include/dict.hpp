@@ -96,6 +96,9 @@ public:
   static std::optional<DictG> parseString(const std::string &s, const std::string &format=".json");
   static std::optional<DictG> parseStream(std::istream &s, const std::string &format=".json");
   static std::optional<DictG> parseFile(const std::string &fn, bool silentinclude=false);
+  static std::optional<DictG> parseFile(const std::filesystem::path &path, bool silentinclude=false) {
+    return parseFile(path.string(), silentinclude);
+  }
     // given a stream, and a format the stream is in (.json, .yml) parse it.
     
   static std::optional<DictG> find_pointer(const DictG &g, const std::string &path);
