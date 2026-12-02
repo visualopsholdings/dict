@@ -24,8 +24,7 @@ BOOST_AUTO_TEST_CASE( simple )
 {
   cout << "=== simple ===" << endl;
 
-
-  std::filesystem::path path = std::filesystem::current_path().parent_path() / "_deps" / "dict-src" / "test";
+  std::filesystem::path path = std::filesystem::current_path().parent_path() / "dict-src" / "test";
   if (!std::filesystem::exists(path)) {
 #ifdef _WIN32
     path = std::filesystem::current_path().parent_path().parent_path().parent_path() / "test";
