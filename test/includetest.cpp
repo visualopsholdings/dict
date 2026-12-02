@@ -24,15 +24,14 @@ BOOST_AUTO_TEST_CASE( simple )
 {
   cout << "=== simple ===" << endl;
 
-#ifdef _WIN32
-  std::filesystem::path root = std::filesystem::current_path().parent_path().parent_path().parent_path();
-#else
-  std::filesystem::path root = std::filesystem::current_path().parent_path();
-#endif
 
-  std::filesystem::path path = root / "dict-src" / "test";
+  std::filesystem::path path = std::filesystem::current_path().parent_path() / "_deps" / "dict-src" / "test";
   if (!std::filesystem::exists(path)) {
-    path = root / "test";
+#ifdef _WIN32
+    path = std::filesystem::current_path().parent_path().parent_path().parent_path() / "test";
+#else
+    path = std::filesystem::current_path().parent_path() / "test";
+#endif
   }
 
   auto d = Dict::parseFile(path / "include.json");
