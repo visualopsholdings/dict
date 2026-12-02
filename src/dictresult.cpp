@@ -157,7 +157,7 @@ int Result::size() {
     return INT_MAX;
   }
   
-  return v->size();
+  return (int)v->size();
   
 }
 
