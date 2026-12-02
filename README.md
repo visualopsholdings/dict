@@ -117,10 +117,9 @@ Build this project:
 
 ```
 git clone https://github.com/visualopsholdings/dict.git
-cd dict
 cmake -S . -B build
 cmake --build build
-ctest -- test-dir build
+ctest --test-dir build
 ```
 
 ## Interactive debugging on a Mac
