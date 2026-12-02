@@ -157,6 +157,9 @@ git clone https://github.com/microsoft/vcpkg C:\vcpkg
 C:\vcpkg\bootstrap-vcpkg.bat
 ```
 
+ALSO, you need to use "1.51" of the Visual Studio build tools. This is baked into the CMakePresets.json file but it
+allows the reflectcpp code to compile peoperly.
+
 ## License
 
 Dict is licensed under [version 3 of the GNU General Public License] contained in LICENSE.
