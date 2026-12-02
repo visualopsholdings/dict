@@ -26,7 +26,7 @@ BOOST_AUTO_TEST_CASE( simple )
 {
   cout << "=== simple ===" << endl;
 
-  auto d = Dict::parseFile(TestUtils::testFiles() / "include.json");
+  auto d = Dict::parseFile(TestUtils::testFiles("dict-src") / "include.json");
   BOOST_CHECK(d);
   cout << Dict::toString(*d) << endl;
   auto v = Dict::getVector(*d);
