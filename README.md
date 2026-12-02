@@ -213,3 +213,7 @@ Dict is licensed under [version 3 of the GNU General Public License] contained i
 ### 27-Nov-2026
 
 - remove YAML due to cross platform library issues.
+
+### 2-Dec-2026
+
+- Windows build support.
