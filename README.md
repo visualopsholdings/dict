@@ -157,6 +157,12 @@ git clone https://github.com/microsoft/vcpkg C:\vcpkg
 C:\vcpkg\bootstrap-vcpkg.bat
 ```
 
+You will also need to do this in Powershell:
+
+```
+[System.Environment]::SetEnvironmentVariable("VCPKG_ROOT", "C:\vcpkg", "User")
+```
+
 ALSO, you need to use "1.51" of the Visual Studio build tools. This is baked into the CMakePresets.json file but it
 allows the reflectcpp code to compile peoperly.
 
