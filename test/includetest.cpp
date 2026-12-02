@@ -12,6 +12,8 @@
 
 #include "dict.hpp"
 
+#include "testutils.hpp"
+
 #include <boost/log/trivial.hpp>
 
 #define BOOST_AUTO_TEST_MAIN
@@ -24,16 +26,7 @@ BOOST_AUTO_TEST_CASE( simple )
 {
   cout << "=== simple ===" << endl;
 
-  std::filesystem::path path = std::filesystem::current_path().parent_path() / "dict-src" / "test";
-  if (!std::filesystem::exists(path)) {
-#ifdef _WIN32
-    path = std::filesystem::current_path().parent_path().parent_path().parent_path() / "test";
-#else
-    path = std::filesystem::current_path().parent_path() / "test";
-#endif
-  }
-
-  auto d = Dict::parseFile(path / "include.json");
+  auto d = Dict::parseFile(TestUtils::testFiles() / "include.json");
   BOOST_CHECK(d);
   cout << Dict::toString(*d) << endl;
   auto v = Dict::getVector(*d);
