@@ -164,7 +164,7 @@ You will also need to do this in Powershell:
 ```
 
 ALSO, you need to use "1.51" of the Visual Studio build tools. This is baked into the CMakePresets.json file but it
-allows the reflectcpp code to compile peoperly.
+allows the reflectcpp code to compile properly.
 
 To get the prerequsists, first
 
