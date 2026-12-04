@@ -238,7 +238,7 @@ BOOST_AUTO_TEST_CASE( reflectionIn )
   struct Obj {
     string a;
     string b;
-    long c;
+    int32_t c;
   };
   rfl::Result result = rfl::json::read<Obj>("{\"a\":\"x\",\"b\":\"y\",\"c\":10}");
   BOOST_CHECK(result);

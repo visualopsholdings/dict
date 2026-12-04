@@ -35,7 +35,7 @@ public:
     
   static std::optional<int64_t> getNum(const DictG &obj);
   static std::optional<int64_t> getNum(rfl::Result<DictG> result);
-    // given a generic object, get a long out of it.
+    // given a generic object, get a number out of it.
     
   static std::optional<double> getDouble(const DictG &obj);
   static std::optional<double> getDouble(rfl::Result<DictG> result);
@@ -69,7 +69,7 @@ public:
     
   static std::optional<int64_t> getNumG(std::optional<DictG> g, const std::string &name);
   static std::optional<int64_t> getNum(std::optional<DictO> dict, const std::string &name);
-    // get a long out of the dictionary with the property name.
+    // get a number out of the dictionary with the property name.
     // This is chainable.
     
   static std::optional<double> getDoubleG(std::optional<DictG> g, const std::string &name);
