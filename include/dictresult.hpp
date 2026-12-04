@@ -51,7 +51,7 @@ public:
   bool boolean();
     // return the current result as a boolean
     
-  long long num();
+  int64_t num();
     // return the current result as a number
     
   Result object(const std::string &key);

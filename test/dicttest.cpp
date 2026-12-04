@@ -87,7 +87,7 @@ BOOST_AUTO_TEST_CASE( bigNum )
 {
   cout << "=== bigNum ===" << endl;
   
-  long long bignum = 9223372036854775807;
+  int64_t bignum = 9223372036854775807;
   
   auto d = dictO({{ "big", bignum }});
   

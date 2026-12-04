@@ -51,7 +51,7 @@ std::optional<std::string> Dict::getStringG(std::optional<DictG> g, const std::s
   
 }
 
-std::optional<long long> Dict::getNum(std::optional<DictO> obj, const std::string &name) {
+std::optional<int64_t> Dict::getNum(std::optional<DictO> obj, const std::string &name) {
 
   if (!obj) {
     return std::nullopt;
@@ -66,7 +66,7 @@ std::optional<long long> Dict::getNum(std::optional<DictO> obj, const std::strin
   
 }
 
-std::optional<long long> Dict::getNumG(std::optional<DictG> g, const std::string &name) {
+std::optional<int64_t> Dict::getNumG(std::optional<DictG> g, const std::string &name) {
 
   if (!g) {
     return std::nullopt;
@@ -323,12 +323,12 @@ std::optional<std::string> Dict::getString(rfl::Result<DictG> result) {
   
 }
 
-std::optional<long long> Dict::getNum(const DictG &obj) {
+std::optional<int64_t> Dict::getNum(const DictG &obj) {
 
-  std::optional<long long> i;
+  std::optional<int64_t> i;
   std::visit([&i](const auto &field) {
   
-    if constexpr (std::is_same<std::decay_t<decltype(field)>, long>() || std::is_same<std::decay_t<decltype(field)>, long long>()) {
+    if constexpr (std::is_same<std::decay_t<decltype(field)>, int32_t>() || std::is_same<std::decay_t<decltype(field)>, int64_t>()) {
       i = field;
     }
 
@@ -338,7 +338,7 @@ std::optional<long long> Dict::getNum(const DictG &obj) {
   
 }
 
-std::optional<long long> Dict::getNum(rfl::Result<DictG> result) {
+std::optional<int64_t> Dict::getNum(rfl::Result<DictG> result) {
 
   if (!result) {
     return std::nullopt;
@@ -352,7 +352,7 @@ std::optional<double> Dict::getDouble(const DictG &obj) {
   std::optional<double> i;
   std::visit([&i](const auto &field) {
   
-    if constexpr (std::is_same<std::decay_t<decltype(field)>, long>() || std::is_same<std::decay_t<decltype(field)>, double>()) {
+    if constexpr (std::is_same<std::decay_t<decltype(field)>, int32_t>() || std::is_same<std::decay_t<decltype(field)>, double>()) {
       i = field;
     }
 

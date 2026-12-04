@@ -196,7 +196,7 @@ bool Result::boolean() {
   
 }
 
-long long Result::num() {
+int64_t Result::num() {
 
 //  BOOST_LOG_TRIVIAL(trace) << "Result::num";
 
