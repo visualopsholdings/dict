@@ -148,6 +148,46 @@ BOOST_AUTO_TEST_CASE( object )
   
 }
 
+BOOST_AUTO_TEST_CASE( falseObject )
+{
+  cout << "=== falseObject ===" << endl;
+  
+  DictG g = false;
+  auto obj = Dict::getObject(g);
+  BOOST_CHECK(!obj);
+  
+}
+
+BOOST_AUTO_TEST_CASE( trueObject )
+{
+  cout << "=== trueObject ===" << endl;
+  
+  DictG g = true;
+  auto obj = Dict::getObject(g);
+  BOOST_CHECK(!obj);
+  
+}
+
+BOOST_AUTO_TEST_CASE( zeroObject )
+{
+  cout << "=== zeroObject ===" << endl;
+  
+  DictG g = 0;
+  auto obj = Dict::getObject(g);
+  BOOST_CHECK(!obj);
+  
+}
+
+BOOST_AUTO_TEST_CASE( oneObject )
+{
+  cout << "=== oneObject ===" << endl;
+  
+  DictG g = 1;
+  auto obj = Dict::getObject(g);
+  BOOST_CHECK(!obj);
+  
+}
+
 BOOST_AUTO_TEST_CASE( vectorTest )
 {
   cout << "=== vectorTest ===" << endl;
