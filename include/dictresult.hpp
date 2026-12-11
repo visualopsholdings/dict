@@ -76,6 +76,9 @@ public:
     // if the current result is a vector, return the size
     // if an error, log the error and return the largest number.
 
+  bool empty();
+    // true if the current value is an empty object or vector.
+
   std::optional<std::string> error();
     // if there is an error, return that error as a string.
     

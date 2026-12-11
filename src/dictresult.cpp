@@ -161,6 +161,32 @@ int Result::size() {
   
 }
 
+bool Result::empty() {
+
+//  BOOST_LOG_TRIVIAL(trace) << "Result::empty";
+
+  if (!has_value()) {
+    BOOST_LOG_TRIVIAL(trace) << "unwinding error";
+    return *errori();
+  }
+  
+  auto v = Dict::getVector(*this);
+  if (v) {
+    return v->size() == 0;
+  }
+  auto o = Dict::getObject(*this);
+  if (o) {
+    return o->size() == 0;
+  }
+  auto s = Dict::getString(*this);
+  if (s) {
+    return s->size() == 0;
+  }
+  
+  return false;
+  
+}
+
 std::string Result::string() {
 
 //  BOOST_LOG_TRIVIAL(trace) << "Result::string";

@@ -119,7 +119,7 @@ Build this project:
 git clone https://github.com/visualopsholdings/dict.git
 cd dict
 cmake -S . -B build
-cmake --build build
+cmake --build build -j4
 ctest --test-dir build
 ```
 
@@ -234,3 +234,7 @@ Dict is licensed under [version 3 of the GNU General Public License] contained i
 ### 4-Dec-2026
 
 - Windows build support.
+
+### 11-Dec-2026
+
+- Add in empty.

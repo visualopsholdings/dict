@@ -146,4 +146,14 @@ BOOST_AUTO_TEST_CASE( num )
   
 }
 
+BOOST_AUTO_TEST_CASE( emptyObj )
+{
+  cout << "=== emptyObj ===" << endl;
+  
+  setupLog();
+
+  BOOST_CHECK_EQUAL(Dict(simpleStringObj).object("aaaa").empty(), false);
+  
+}
+
 
