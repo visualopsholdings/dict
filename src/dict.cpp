@@ -742,8 +742,125 @@ void Dict::flatten(const vops::DictO &obj, vops::Dict::flattenKeysType *keys) {
 
 void Dict::unFlatten(const vops::Dict::flattenKeysType &keys, vops::DictO *obj) {
 
-  BOOST_LOG_TRIVIAL(error) << "TBD";
+  // keys look like either:
+  //   mainkey[i]key        -> obj[mainkey][i][key] = value
+  //   mainkey[i]key[j]     -> obj[mainkey][i][key][j] = value
+  // which is exactly what flatten produces.
+  // this function was mainly Claude and and Opus 5.5's work
+  // with some slight reformatting.
+  
+  struct UnFlattenObj {
+    std::vector<std::string> order;
+    std::map<std::string, std::string> strings;
+    std::map<std::string, std::vector<std::optional<std::string> > > vectors;
+  };
+
+  std::vector<std::string> mainorder;
+  std::map<std::string, std::vector<UnFlattenObj> > mains;
+
+  for (auto [key, value]: keys) {
+  
+    size_t pos = key.find('[');
+    if (pos == std::string::npos || pos == 0) {
+      BOOST_LOG_TRIVIAL(warning) << "no main key and index in unFlatten for " << key;
+      continue;
+    }
+    std::string mainkey = key.substr(0, pos);
+    auto i = parseIndex(key, &pos);
+    if (!i) {
+      BOOST_LOG_TRIVIAL(warning) << "invalid index in unFlatten for " << key;
+      continue;
+    }
+    size_t end = key.find('[', pos);
+    std::string name = key.substr(pos, end == std::string::npos ? std::string::npos : end - pos);
+    if (name.empty()) {
+      BOOST_LOG_TRIVIAL(warning) << "missing key name in unFlatten for " << key;
+      continue;
+    }
+    std::optional<size_t> j;
+    if (end != std::string::npos) {
+      pos = end;
+      j = parseIndex(key, &pos);
+      if (!j || pos != key.size()) {
+        BOOST_LOG_TRIVIAL(warning) << "invalid nested index in unFlatten for " << key;
+        continue;
+      }
+    }
+
+    if (mains.find(mainkey) == mains.end()) {
+      mainorder.push_back(mainkey);
+    }
+    auto &vec = mains[mainkey];
+    if (vec.size() <= *i) {
+      vec.resize(*i + 1);
+    }
+    auto &o = vec[*i];
+
+    if (j) {
+      if (o.strings.find(name) != o.strings.end()) {
+        BOOST_LOG_TRIVIAL(warning) << "key is both a string and a vector in unFlatten for " << key;
+        continue;
+      }
+      if (o.vectors.find(name) == o.vectors.end()) {
+        o.order.push_back(name);
+      }
+      auto &v = o.vectors[name];
+      if (v.size() <= *j) {
+        v.resize(*j + 1);
+      }
+      v[*j] = value;
+      continue;
+    }
+
+    if (o.vectors.find(name) != o.vectors.end()) {
+      BOOST_LOG_TRIVIAL(warning) << "key is both a vector and a string in unFlatten for " << key;
+      continue;
+    }
+    if (o.strings.find(name) == o.strings.end()) {
+      o.order.push_back(name);
+    }
+    o.strings[name] = value;
+  }
+
+  for (auto mainkey: mainorder) {
+    DictV vec;
+    for (auto &o: mains[mainkey]) {
+      DictO newobj;
+      for (auto name: o.order) {
+        auto s = o.strings.find(name);
+        if (s != o.strings.end()) {
+          newobj[name] = s->second;
+          continue;
+        }
+        DictV v;
+        for (auto e: o.vectors[name]) {
+          // Missing indexes become empty strings
+          v.push_back(e ? *e : "");
+        }
+        newobj[name] = v;
+      }
+      vec.push_back(newobj);
+    }
+    (*obj)[mainkey] = vec;
+  }
   
 }
 
+std::optional<size_t> Dict::parseIndex(const std::string &s, size_t *pos) {
+
+  if (*pos >= s.size() || s[*pos] != '[') {
+    return std::nullopt;
+  }
+  size_t close = s.find(']', *pos);
+  if (close == std::string::npos || close == *pos + 1) {
+    return std::nullopt;
+  }
+  std::string num = s.substr(*pos + 1, close - *pos - 1);
+  if (num.find_first_not_of("0123456789") != std::string::npos) {
+    return std::nullopt;
+  }
+  *pos = close + 1;
+  return std::stoul(num);
+  
+}
 

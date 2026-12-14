@@ -158,6 +158,7 @@ private:
   static std::optional<DictG> setGPath(const DictG &g, const std::string &path, const DictG &value);
   static std::optional<DictO> setObjPath(const DictO &obj, const std::string &path, const DictG &value);
   static std::optional<DictV> setVecPath(const DictV &v, const std::string &path, const DictG &value);
+  static std::optional<std::size_t> parseIndex(const std::string &s, size_t *pos);
 
   std::optional<DictG> _dict;
   

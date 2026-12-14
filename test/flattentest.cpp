@@ -81,17 +81,17 @@ BOOST_AUTO_TEST_CASE( simple )
   
   DictO newobj;
   Dict::unFlatten(keys, &newobj);
-  cout << Dict::toString(newobj, true) << endl;
+//  cout << Dict::toString(newobj, true) << endl;
 
-//   auto accesses = Dict(newobj).object("accesses");
-//   BOOST_CHECK_EQUAL(accesses.vector(0).object("name").string(), "view");
-//   BOOST_CHECK_EQUAL(accesses.vector(0).object("users").vector(0).string(), "667d0baedfb1ed18430d8ed3");
-//   BOOST_CHECK_EQUAL(accesses.vector(0).object("users").vector(1).string(), "667d0baedfb1ed18430d8ed4");
-//   BOOST_CHECK_EQUAL(accesses.vector(1).object("name").string(), "edit");
-//   BOOST_CHECK_EQUAL(accesses.vector(1).object("users").vector(0).string(), "667d0baedfb1ed18430d8ed3");
-//   BOOST_CHECK_EQUAL(accesses.vector(2).object("name").string(), "exec");
-//   BOOST_CHECK_EQUAL(accesses.vector(2).object("users").vector(0).string(), "667d0baedfb1ed18430d8ed3");
-//   BOOST_CHECK_EQUAL(accesses.vector(2).object("groups").vector(0).string(), "667d0bae39ae84d0890a2141");
+  auto accesses = Dict(newobj).object("accesses");
+  BOOST_CHECK_EQUAL(accesses.vector(0).object("name").string(), "view");
+  BOOST_CHECK_EQUAL(accesses.vector(0).object("users").vector(0).string(), "667d0baedfb1ed18430d8ed3");
+  BOOST_CHECK_EQUAL(accesses.vector(0).object("users").vector(1).string(), "667d0baedfb1ed18430d8ed4");
+  BOOST_CHECK_EQUAL(accesses.vector(1).object("name").string(), "edit");
+  BOOST_CHECK_EQUAL(accesses.vector(1).object("users").vector(0).string(), "667d0baedfb1ed18430d8ed3");
+  BOOST_CHECK_EQUAL(accesses.vector(2).object("name").string(), "exec");
+  BOOST_CHECK_EQUAL(accesses.vector(2).object("users").vector(0).string(), "667d0baedfb1ed18430d8ed3");
+  BOOST_CHECK_EQUAL(accesses.vector(2).object("groups").vector(0).string(), "667d0bae39ae84d0890a2141");
   
 }
 

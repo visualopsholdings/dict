@@ -238,3 +238,9 @@ Dict is licensed under [version 3 of the GNU General Public License] contained i
 ### 11-Dec-2026
 
 - Add in empty.
+
+### 14-Dec-2026
+
+- Add in "flatten" and "unflatten".
+- "unFlatten" was primarily written By Claude and Opus 5.5.
+
