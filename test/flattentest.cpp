@@ -79,7 +79,8 @@ BOOST_AUTO_TEST_CASE( simple )
   BOOST_CHECK(get<0>(keys[7]) == "accesses[2]users[0]");
   BOOST_CHECK(get<1>(keys[7]) == "667d0baedfb1ed18430d8ed3");
   
-  auto newobj = Dict::unFlatten(keys);
+  DictO newobj;
+  Dict::unFlatten(keys, &newobj);
   cout << Dict::toString(newobj, true) << endl;
 
 //   auto accesses = Dict(newobj).object("accesses");
