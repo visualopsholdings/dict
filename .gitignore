@@ -46,3 +46,9 @@ build
 .vs/
 *.user
 *.suo
+
+# Qwen's work
+test/*.backup
+Testing/Temporary/
+Testing/Temporary/
+
