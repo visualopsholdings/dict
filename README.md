@@ -20,7 +20,52 @@ into your dictionary like so:
 
 If it is good, the string will be valid other wise you will get an appropriate error.
 
-## including external files
+## Key Features
+
+### 1. Safe Dictionary Navigation
+The Dict library provides safe navigation through dictionaries with error handling built-in. Instead of throwing exceptions when keys don't exist or values have wrong types, it returns `std::optional` values or error strings.
+
+### 2. Monad-style Access
+The library provides a monad that allows safe navigation through nested dictionaries:
+```cpp
+Dict(test).object("hello").vector(3).string();
+```
+
+### 3. Path-based Navigation
+Support for dot-separated paths to access deeply nested elements:
+```cpp
+Dict(complexObj).object("views").object("timeline").object("endDate").string();
+```
+
+### 4. Type-safe Extraction
+Functions to safely extract different data types:
+- `getString()` - Extract strings
+- `getNum()` - Extract integers  
+- `getDouble()` - Extract floating-point numbers
+- `getBool()` - Extract booleans
+- `getObject()` - Extract nested objects
+- `getVector()` - Extract arrays/vectors
+
+### 5. JSON/YAML Support
+Can parse JSON and YAML files into dictionary structures, supporting:
+- Standard JSON/YAML parsing
+- External file inclusion (special syntax for including other JSON files)
+- Pretty printing and formatting
+
+### 6. Utility Functions
+- `removeKey()` - Remove specific keys from dictionaries
+- `filterKeys()` - Filter dictionaries to keep only specified keys
+- `getFirstKey()` - Get the first key from a dictionary
+- `flatten/unflatten()` - Convert nested structures to/from flat representations
+- `find_pointer/set_at_pointer()` - Path-based find/set operations (similar to boost::json)
+
+### 7. Error Handling
+Rather than throwing exceptions, the library uses a safe approach:
+- Returns `std::optional` values for successful operations
+- Returns appropriate error messages for invalid operations
+- The monad provides helpful error strings with path information
+
+## Including external files
 
 The format allows for including external JSON files in a JSON file with this format:
 
@@ -166,7 +211,7 @@ You will also need to do this in Powershell:
 ALSO, you need to use "1.51" of the Visual Studio build tools. This is baked into the CMakePresets.json file but it
 allows the reflectcpp code to compile properly.
 
-To get the prerequsists, first
+To get the prerequsits, first
 
 ```
 C:\vcpkg\vcpkg.exe install
@@ -243,4 +288,3 @@ Dict is licensed under [version 3 of the GNU General Public License] contained i
 
 - Add in "flatten" and "unflatten".
 - "unFlatten" was primarily written By Claude and Opus 5.5.
-
