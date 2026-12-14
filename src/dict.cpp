@@ -729,6 +729,54 @@ void flattenVector(const vops::DictV &vec, const std::string &mainkey, vops::Dic
 
 }
 
+void Dict::flattenNested(const vops::DictO &nestedObj, const std::string &prefix, vops::Dict::flattenKeysType *keys) {
+
+  for (auto [k, v]: nestedObj) {
+  
+    std::string fullkey = prefix.empty() ? k : prefix + "." + k;
+    
+    auto vec = getVector(v);
+    if (vec) {
+      flattenVector(*vec, fullkey, keys);
+      continue;
+    } 
+
+    auto s = getString(v);
+    if (s) {
+      keys->push_back(make_pair(fullkey, *s));
+      continue;
+    } 
+
+    auto i = getNum(v);
+    if (i) {
+      keys->push_back(make_pair(fullkey, std::to_string(*i)));
+      continue;
+    } 
+
+    auto b = getBool(v);
+    if (b) {
+      keys->push_back(make_pair(fullkey, *b ? "true" : "false"));
+      continue;
+    } 
+
+    auto d = getDouble(v);
+    if (d) {
+      keys->push_back(make_pair(fullkey, std::to_string(*d)));
+      continue;
+    } 
+
+    auto o = getObject(v);
+    if (o) {
+      // recurse.
+      flattenNested(*o, fullkey, keys);
+      continue;
+    } 
+
+    BOOST_LOG_TRIVIAL(warning) << "skipping key in flattenNested " << fullkey;
+  }
+   
+}
+
 void Dict::flatten(const vops::DictO &obj, vops::Dict::flattenKeysType *keys) {
 
   for (auto [k, v]: obj) {
@@ -761,6 +809,12 @@ void Dict::flatten(const vops::DictO &obj, vops::Dict::flattenKeysType *keys) {
       keys->push_back(make_pair(k, std::to_string(*d)));
       continue;
     }
+    auto o = getObject(v);
+    if (o) {
+      flattenNested(*o, k, keys);
+      continue;
+    }
+    
     BOOST_LOG_TRIVIAL(warning) << "only vectors of objects in are supported in flatten for " << k;
 
   }

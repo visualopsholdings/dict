@@ -146,53 +146,53 @@ BOOST_AUTO_TEST_CASE(EmptyVector) {
 
 // Additional test cases for enhanced coverage
 
-// BOOST_AUTO_TEST_CASE( NestedObjects ) {
-//   cout << "=== NestedObjects ===" << endl;
-//   
-//   auto dict = dictO({
-//     { "user", dictO({
-//       { "profile", dictO({
-//         { "name", "John" },
-//         { "age", 30 }
-//       })},
-//       { "settings", dictO({
-//         { "theme", "dark" },
-//         { "notifications", true }
-//       })}
-//     })}});
-//   
-//   Dict::flattenKeysType keys;
-//   Dict::flatten(dict, &keys);
-//   
-//   BOOST_CHECK_EQUAL(keys.size(), 4);
-//   
-//   // Check that all paths are correctly flattened
-//   bool foundName = false;
-//   bool foundAge = false;
-//   bool foundTheme = false;
-//   bool foundNotifications = false;
-//   
-//   for (const auto& [key, value] : keys) {
-//     if (key == "user.profile.name") {
-//       BOOST_CHECK_EQUAL(value, "John");
-//       foundName = true;
-//     } else if (key == "user.profile.age") {
-//       BOOST_CHECK_EQUAL(value, "30");
-//       foundAge = true;
-//     } else if (key == "user.settings.theme") {
-//       BOOST_CHECK_EQUAL(value, "dark");
-//       foundTheme = true;
-//     } else if (key == "user.settings.notifications") {
-//       BOOST_CHECK_EQUAL(value, "true");
-//       foundNotifications = true;
-//     }
-//   }
-//   
-//   BOOST_CHECK(foundName);
-//   BOOST_CHECK(foundAge);
-//   BOOST_CHECK(foundTheme);
-//   BOOST_CHECK(foundNotifications);
-// }
+BOOST_AUTO_TEST_CASE( NestedObjects ) {
+  cout << "=== NestedObjects ===" << endl;
+  
+  auto dict = dictO({
+    { "user", dictO({
+      { "profile", dictO({
+        { "name", "John" },
+        { "age", 30 }
+      })},
+      { "settings", dictO({
+        { "theme", "dark" },
+        { "notifications", true }
+      })}
+    })}});
+  
+  Dict::flattenKeysType keys;
+  Dict::flatten(dict, &keys);
+  
+  BOOST_CHECK_EQUAL(keys.size(), 4);
+  
+  // Check that all paths are correctly flattened
+  bool foundName = false;
+  bool foundAge = false;
+  bool foundTheme = false;
+  bool foundNotifications = false;
+  
+  for (const auto& [key, value] : keys) {
+    if (key == "user.profile.name") {
+      BOOST_CHECK_EQUAL(value, "John");
+      foundName = true;
+    } else if (key == "user.profile.age") {
+      BOOST_CHECK_EQUAL(value, "30");
+      foundAge = true;
+    } else if (key == "user.settings.theme") {
+      BOOST_CHECK_EQUAL(value, "dark");
+      foundTheme = true;
+    } else if (key == "user.settings.notifications") {
+      BOOST_CHECK_EQUAL(value, "true");
+      foundNotifications = true;
+    }
+  }
+  
+  BOOST_CHECK(foundName);
+  BOOST_CHECK(foundAge);
+  BOOST_CHECK(foundTheme);
+  BOOST_CHECK(foundNotifications);
+}
 
 BOOST_AUTO_TEST_CASE( MixedTypesWithSpecialChars ) {
   cout << "=== MixedTypesWithSpecialChars ===" << endl;
