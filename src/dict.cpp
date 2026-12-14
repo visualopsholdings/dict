@@ -11,6 +11,7 @@
 
 #include "dict.hpp"
 #include "stringutils.hpp"
+#include "log.hpp"
 
 #include <rfl.hpp>
 #include <rfl/json.hpp>
@@ -688,8 +689,21 @@ void Dict::addToPath(DictO *obj, const std::string &path, const DictG &value) {
 
 void flattenVector(const vops::DictV &vec, const std::string &mainkey, vops::Dict::flattenKeysType *keys) {
 
+  if (vec.size() == 0) {
+    std::stringstream ss;
+    keys->push_back(std::make_pair(mainkey, "[]"));
+    return;
+  }
+  
   for (int i=0; i<vec.size(); i++) {
   
+    auto s = Dict::getString(vec[i]);
+    if (s) {
+      std::stringstream ss;
+      ss << mainkey << "[" << i << "]";
+      keys->push_back(std::make_pair(ss.str(), *s));
+      continue;
+    }
     auto o = Dict::getObject(vec[i]);
     if (o) {
       for (auto [k, v]: *o) {
@@ -701,25 +715,16 @@ void flattenVector(const vops::DictV &vec, const std::string &mainkey, vops::Dic
           keys->push_back(std::make_pair(key, *s));
           continue;
         }
-        auto vec2 = Dict::getVector(v);
-        if (vec2) {
-          for (int j=0; j<vec2->size(); j++) {
-            auto s = Dict::getString((*vec2)[j]);
-            if (s) {
-              ss.str("");
-              ss << key << "[" << j << "]";
-              keys->push_back(std::make_pair(ss.str(), *s));
-              continue;
-            }
-            BOOST_LOG_TRIVIAL(warning) << "only vectors of strings supported in flatten for nested list key " << mainkey << " " << i << " " << j;
-          }
+        auto vec = Dict::getVector(v);
+        if (vec) {
+          flattenVector(*vec, key, keys);
           continue;
         }
         BOOST_LOG_TRIVIAL(warning) << "only vectors or strings support for flatten in " << mainkey << " " << k;
       }
       continue;
     }
-    BOOST_LOG_TRIVIAL(warning) << "onlye vectors of objects in the root are support in flatten for " << mainkey << " index " << i;
+    BOOST_LOG_TRIVIAL(warning) << "only vectors of objects are supported in flatten for " << mainkey << " index " << i;
   }
 
 }
@@ -733,7 +738,29 @@ void Dict::flatten(const vops::DictO &obj, vops::Dict::flattenKeysType *keys) {
       flattenVector(*vec, k, keys);
       continue;
     }
-    
+    auto s = getString(v);
+    if (s) {
+      keys->push_back(make_pair(k,*s));
+      continue;
+    }
+    auto i = getNum(v);
+    if (i) {
+      // always string keys!
+      keys->push_back(make_pair(k, std::to_string(*i)));
+      continue;
+    }
+    auto b = getBool(v);
+    if (b) {
+      // always string keys!
+      keys->push_back(make_pair(k, *b ? "true" : "false"));
+      continue;
+    }
+    auto d = getDouble(v);
+    if (d) {
+      // always string keys!
+      keys->push_back(make_pair(k, std::to_string(*d)));
+      continue;
+    }
     BOOST_LOG_TRIVIAL(warning) << "only vectors of objects in are supported in flatten for " << k;
 
   }
@@ -829,7 +856,12 @@ void Dict::unFlatten(const vops::Dict::flattenKeysType &keys, vops::DictO *obj) 
       for (auto name: o.order) {
         auto s = o.strings.find(name);
         if (s != o.strings.end()) {
-          newobj[name] = s->second;
+          if (s->second == "[]") {
+            newobj[name] = DictV();
+          }
+          else {
+            newobj[name] = s->second;
+          }
           continue;
         }
         DictV v;

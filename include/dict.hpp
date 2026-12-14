@@ -148,7 +148,8 @@ public:
   static void unFlatten(const flattenKeysType &keys, vops::DictO *obj);
     // flatten the object into a vector of string keys that represent the object.
     // the keys will only contain [] which should be compatible with most systems that require this 
-    // tyep of flattening.
+    // type of flattening.
+    // for an empty vector, the key has a string value of []
     
 private:    
 
