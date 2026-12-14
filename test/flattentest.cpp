@@ -95,4 +95,103 @@ BOOST_AUTO_TEST_CASE( simple )
   
 }
 
-
+// suggested by Qwen 2.5 but not quite the right syntax.
+// BOOST_AUTO_TEST_CASE(EmptyDictionary) {
+//     DictO input = {};
+//     Dict::flattenKeysType flattened;
+//     Dict::flatten(input, &flattened);
+//     
+//     BOOST_TEST(flattened.empty());
+// }
+// 
+// BOOST_AUTO_TEST_CASE(SingleValue) {
+//     DictO input = {{"a", 1}};
+//     Dict::flattenKeysType flattened;
+//     Dict::flatten(input, &flattened);
+//     
+//     BOOST_TEST(flattened["a"] == "1");
+// }
+// 
+// BOOST_AUTO_TEST_CASE(NestedDictionary) {
+//     DictO input = {{"a", {{"b", 2}, {"c", {{"d", 3}}}}}};
+//     Dict::flattenKeysType flattened;
+//     Dict::flatten(input, &flattened);
+//     
+//     BOOST_TEST(flattened["a.b"] == "2");
+//     BOOST_TEST(flattened["a.c.d"] == "3");
+// }
+// 
+// BOOST_AUTO_TEST_CASE(MixedDataTypes) {
+//     DictO input = {{"a", 1}, {"b", "hello"}, {"c", {{"d", true}}}, {"e", {4, 5}}};
+//     Dict::flattenKeysType flattened;
+//     Dict::flatten(input, &flattened);
+//     
+//     BOOST_TEST(flattened["a"] == "1");
+//     BOOST_TEST(flattened["b"] == "hello");
+//     BOOST_TEST(flattened["c.d"] == "true");
+//     BOOST_TEST(flattened["e.0"] == "4");
+//     BOOST_TEST(flattened["e.1"] == "5");
+// }
+// 
+// BOOST_AUTO_TEST_CASE(VectorsWithMixedDataTypes) {
+//   DictO input = dictO({
+//     { "a", DictV{1, 2, "three"} }, 
+//     { "b", DictV{
+//       "four", 
+//       "five",
+//       dictO({
+//         {"six", 7}
+//       })
+//       }
+//     }
+//     });
+// //  DictO input = {{"a", {1, 2, "three"}}, {"b", {"four", "five", {{"six", 7}}}}};
+//   Dict::flattenKeysType flattened;
+//   Dict::flatten(input, &flattened);
+//   
+//   BOOST_TEST(flattened["a.0"] == "1");
+//   BOOST_TEST(flattened["a.1"] == "2");
+//   BOOST_TEST(flattened["a.2"] == "three");
+//   BOOST_TEST(flattened["b.0"] == "four");
+//   BOOST_TEST(flattend["b.1"] == "five");
+//   BOOST_TEST(flattened["b.2.six"] == "7");
+// }
+// 
+// BOOST_AUTO_TEST_CASE(EmptyVector) {
+//     DictO input = {{"a", {}}};
+//     Dict::flattenKeysType flattened;
+//     Dict::flatten(input, &flattened);
+//     
+//     BOOST_TEST(flattened["a.0"] == "");
+// }
+// 
+// BOOST_AUTO_TEST_CASE(DeepNestedDictionary) {
+//     DictO input = {{"a", {{"b", {{"c", {{"d", {{"e", 8}}}}}}}}}};
+//     Dict::flattenKeysType flattened;
+//     Dict::flatten(input, &flattened);
+//     
+//     BOOST_TEST(flattened["a.b.c.d.e"] == "8");
+// }
+// 
+// BOOST_AUTO_TEST_CASE(InvalidIndices) {
+//     DictO input = {{"a", {1, 2, 3}}, {"b", {{"c", "four"}, {"d", [5]}}}};
+//     Dict::flattenKeysType flattened;
+//     Dict::flatten(input, &flattened);
+//     
+//     BOOST_TEST(flattened["a.0"] == "1");
+//     BOOST_TEST(flattened["a.1"] == "2");
+//     BOOST_TEST(flattened["a.2"] == "3");
+//     BOOST_TEST(flattened["b.c"] == "four");
+// }
+// 
+// BOOST_AUTO_TEST_CASE(DuplicateKeys) {
+//     DictO input = {{"a", 1}, {"b", [2, 3]}, {"c", {{"d", 4}}}, {"e", 1}};
+//     Dict::flattenKeysType flattened;
+//     Dict::flatten(input, &flattened);
+//     
+//     BOOST_TEST(flattened["a"] == "1");
+//     BOOST_TEST(flattened["b.0"] == "2");
+//     BOOST_TEST(flattened["b.1"] == "3");
+//     BOOST_TEST(flattened["c.d"] == "4");
+//     BOOST_TEST(flattened["e"] == "1");
+// }
