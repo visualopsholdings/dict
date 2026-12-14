@@ -740,10 +740,9 @@ void Dict::flatten(const vops::DictO &obj, vops::Dict::flattenKeysType *keys) {
     
 }
 
-vops::DictO Dict::unFlatten(const vops::Dict::flattenKeysType &keys) {
+void Dict::unFlatten(const vops::Dict::flattenKeysType &keys, vops::DictO *obj) {
 
   BOOST_LOG_TRIVIAL(error) << "TBD";
-  return dictO({});
   
 }
 

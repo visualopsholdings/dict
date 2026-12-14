@@ -145,7 +145,7 @@ public:
 
   typedef std::vector<std::pair<std::string, std::string> > flattenKeysType;
   static void flatten(const vops::DictO &dict, flattenKeysType *keys);
-  static vops::DictO unFlatten(const flattenKeysType &keys);
+  static void unFlatten(const flattenKeysType &keys, vops::DictO *obj);
     // flatten the object into a vector of string keys that represent the object.
     // the keys will only contain [] which should be compatible with most systems that require this 
     // tyep of flattening.
