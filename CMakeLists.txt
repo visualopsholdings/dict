@@ -111,3 +111,8 @@ add_executable(DiffTest test/difftest.cpp)
   target_link_libraries(DiffTest DictLib DatesLib ${Boost_UNIT_TEST_FRAMEWORK_LIBRARY})
 
 add_test(DiffTest DiffTest)
+
+add_executable(FlattenTest test/flattentest.cpp)
+  target_link_libraries(FlattenTest DictLib DatesLib ${Boost_UNIT_TEST_FRAMEWORK_LIBRARY})
+
+add_test(FlattenTest FlattenTest)
