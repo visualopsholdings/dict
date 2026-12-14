@@ -161,6 +161,7 @@ private:
   static std::optional<DictV> setVecPath(const DictV &v, const std::string &path, const DictG &value);
   static std::optional<std::size_t> parseIndex(const std::string &s, size_t *pos);
   static void flattenNested(const vops::DictO &nestedObj, const std::string &prefix, vops::Dict::flattenKeysType *keys);
+  static void flattenVector(const vops::DictV &vec, const std::string &mainkey, vops::Dict::flattenKeysType *keys);
   
   std::optional<DictG> _dict;
   

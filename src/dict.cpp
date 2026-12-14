@@ -687,7 +687,7 @@ void Dict::addToPath(DictO *obj, const std::string &path, const DictG &value) {
 
 }
 
-void flattenVector(const vops::DictV &vec, const std::string &mainkey, vops::Dict::flattenKeysType *keys) {
+void Dict::flattenVector(const vops::DictV &vec, const std::string &mainkey, vops::Dict::flattenKeysType *keys) {
 
   if (vec.size() == 0) {
     std::stringstream ss;
