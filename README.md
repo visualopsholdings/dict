@@ -288,3 +288,7 @@ Dict is licensed under [version 3 of the GNU General Public License] contained i
 
 - Add in "flatten" and "unflatten".
 - "unFlatten" was primarily written By Claude and Opus 5.5.
+
+### 15-Dec-2026
+
+- New tests and implementation implented (largly) by Qwen3 hosted in ollama on Mac OS X

@@ -729,6 +729,10 @@ void Dict::flattenVector(const vops::DictV &vec, const std::string &mainkey, vop
 
 }
 
+// this was developed by Qwen 3 and fixed by me.
+// the original implementation had an if/then/else pyramid of doom and
+// this entire function was declared as a lambda inside Dict::flatten
+
 void Dict::flattenNested(const vops::DictO &nestedObj, const std::string &prefix, vops::Dict::flattenKeysType *keys) {
 
   for (auto [k, v]: nestedObj) {
@@ -767,7 +771,8 @@ void Dict::flattenNested(const vops::DictO &nestedObj, const std::string &prefix
 
     auto o = getObject(v);
     if (o) {
-      // recurse.
+      // recurseivly flatten. Qwen had coded this as a lambda but it
+      // is simpler as a static function.
       flattenNested(*o, fullkey, keys);
       continue;
     } 
