@@ -24,7 +24,7 @@ namespace vops {
 class Expect {
   
 public:
-  Expect(const DictO &obj): _obj(obj) {};
+  Expect(const DictG &obj): _obj(obj) {};
     
   // I need to lesrn meta programming to build all this :-)
   std::tuple<bool, std::string> values(const std::string a1) const;
@@ -37,7 +37,7 @@ public:
   std::tuple<bool, std::string, std::string, std::string, std::string, std::string, std::string, std::string, std::string> values(const std::string a1, const std::string a2, const std::string a3, const std::string a4, const std::string a5, const std::string a6, const std::string a7, const std::string a8) const;
  
 private:
-  const DictO& _obj;
+  const DictG& _obj;
    
 };
 
