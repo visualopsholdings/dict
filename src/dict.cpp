@@ -729,59 +729,6 @@ void Dict::flattenVector(const vops::DictV &vec, const std::string &mainkey, vop
 
 }
 
-// this was developed by Qwen 3 and fixed by me.
-// the original implementation had an if/then/else pyramid of doom and
-// this entire function was declared as a lambda inside Dict::flatten
-
-void Dict::flattenNested(const vops::DictO &nestedObj, const std::string &prefix, vops::Dict::flattenKeysType *keys) {
-
-  for (auto [k, v]: nestedObj) {
-  
-    std::string fullkey = prefix.empty() ? k : prefix + "." + k;
-    
-    auto vec = getVector(v);
-    if (vec) {
-      flattenVector(*vec, fullkey, keys);
-      continue;
-    } 
-
-    auto s = getString(v);
-    if (s) {
-      keys->push_back(make_pair(fullkey, *s));
-      continue;
-    } 
-
-    auto i = getNum(v);
-    if (i) {
-      keys->push_back(make_pair(fullkey, std::to_string(*i)));
-      continue;
-    } 
-
-    auto b = getBool(v);
-    if (b) {
-      keys->push_back(make_pair(fullkey, *b ? "true" : "false"));
-      continue;
-    } 
-
-    auto d = getDouble(v);
-    if (d) {
-      keys->push_back(make_pair(fullkey, std::to_string(*d)));
-      continue;
-    } 
-
-    auto o = getObject(v);
-    if (o) {
-      // recurseivly flatten. Qwen had coded this as a lambda but it
-      // is simpler as a static function.
-      flattenNested(*o, fullkey, keys);
-      continue;
-    } 
-
-    BOOST_LOG_TRIVIAL(warning) << "skipping key in flattenNested " << fullkey;
-  }
-   
-}
-
 void Dict::flatten(const vops::DictO &obj, vops::Dict::flattenKeysType *keys) {
 
   for (auto [k, v]: obj) {
@@ -791,35 +738,6 @@ void Dict::flatten(const vops::DictO &obj, vops::Dict::flattenKeysType *keys) {
       flattenVector(*vec, k, keys);
       continue;
     }
-    auto s = getString(v);
-    if (s) {
-      keys->push_back(make_pair(k,*s));
-      continue;
-    }
-    auto i = getNum(v);
-    if (i) {
-      // always string keys!
-      keys->push_back(make_pair(k, std::to_string(*i)));
-      continue;
-    }
-    auto b = getBool(v);
-    if (b) {
-      // always string keys!
-      keys->push_back(make_pair(k, *b ? "true" : "false"));
-      continue;
-    }
-    auto d = getDouble(v);
-    if (d) {
-      // always string keys!
-      keys->push_back(make_pair(k, std::to_string(*d)));
-      continue;
-    }
-    auto o = getObject(v);
-    if (o) {
-      flattenNested(*o, k, keys);
-      continue;
-    }
-    
     BOOST_LOG_TRIVIAL(warning) << "only vectors of objects in are supported in flatten for " << k;
 
   }
@@ -834,6 +752,7 @@ void Dict::unFlatten(const vops::Dict::flattenKeysType &keys, vops::DictO *obj) 
   // which is exactly what flatten produces.
   // this function was mainly Claude and and Opus 5.5's work
   // with some slight reformatting.
+  // the implementation is a little more general that it needs to be.
   
   struct UnFlattenObj {
     std::vector<std::string> order;
