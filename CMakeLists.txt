@@ -46,6 +46,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include_directories(include)
 
+if (NOT WIN32)
+  include_directories(/usr/local/include)
+endif()
+
 # if (APPLE)
 #   set(YAML_LIB yaml-cpp::yaml-cpp)
 # else ()
