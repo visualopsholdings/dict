@@ -74,8 +74,9 @@ add_library(DictLib STATIC
     src/dictresult.cpp
     src/expect.cpp
   )
-
   target_link_libraries(DictLib PRIVATE ${REFLECT_LIB} ${YAML_LIB} ${Boost_LOG_LIBRARY} )
+
+if(NOT IOS)
 
 add_executable(DictTest test/dicttest.cpp)
   target_link_libraries(DictTest DictLib DatesLib ${Boost_UNIT_TEST_FRAMEWORK_LIBRARY})
@@ -116,3 +117,6 @@ add_executable(FlattenTest test/flattentest.cpp)
   target_link_libraries(FlattenTest DictLib DatesLib ${Boost_UNIT_TEST_FRAMEWORK_LIBRARY})
 
 add_test(FlattenTest FlattenTest)
+
+endif()
+
