@@ -79,7 +79,6 @@ add_library(DictLib STATIC
     src/dict.cpp
     src/dictptr.cpp
     src/dictresult.cpp
-    src/expect.cpp
   )
   target_link_libraries(DictLib PRIVATE ${REFLECT_LIB} ${YAML_LIB} ${Boost_LOG_LIBRARY} )
 
