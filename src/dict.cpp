@@ -18,6 +18,9 @@
 #ifdef USE_YAML
 #include <rfl/yaml.hpp>
 #endif
+#ifdef USE_BSON
+#include <rfl/bson.hpp>
+#endif
 #include <boost/log/trivial.hpp>
 
 using namespace vops;
@@ -517,6 +520,14 @@ std::optional<DictG> Dict::parseFile(const std::string &fn, bool silentinclude) 
 #ifdef USE_YAML
   else if (p.extension() == ".yml") {
     auto g = rfl::yaml::load<DictG>(fn);
+    if (g) {
+      return *g;
+    }
+  }
+#endif
+#ifdef USE_BSON
+  else if (p.extension() == ".bson") {
+    auto g = rfl::bson::load<DictG>(fn);
     if (g) {
       return *g;
     }
