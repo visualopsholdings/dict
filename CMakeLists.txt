@@ -105,7 +105,7 @@ add_library(DictLib STATIC
     src/dictptr.cpp
     src/dictresult.cpp
   )
-  target_link_libraries(DictLib PRIVATE ${REFLECT_LIB} ${YAML_LIB} ${BSON_LIBS} ${Boost_LOG_LIBRARY})
+  target_link_libraries(DictLib DatesLib ${REFLECT_LIB} ${YAML_LIB} ${BSON_LIBS} ${Boost_LOG_LIBRARY})
 
 if(NOT IOS)
 
